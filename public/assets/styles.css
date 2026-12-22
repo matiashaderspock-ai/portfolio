@@ -801,7 +801,7 @@ footer .text:hover {
   --focus: #ffda49;
 }
 :root[data-theme="dark"] .brand img {
-  content: url("mh-dark.svg");
+  content: url("/assets/mh-dark.svg?v=94a37baff7c8");
 }
 :root[data-theme="dark"] .dark,
 :root[data-theme="dark"] .contactbtn {

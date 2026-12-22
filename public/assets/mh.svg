@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 48" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 40">
   <title>MH</title>
-  <path d="M5 43 11 7l11 23L40 7l-6 36M48 43l6-36M51 25h21M69 43l6-36"
-        stroke="#12261e" stroke-width="8" stroke-linejoin="round"/>
-  <circle cx="74.5" cy="7" r="5.5" fill="#ffcd2d"/>
+  <path d="M2 34 16 6a4 4 0 0 1 7.2 0l7 14M17 34 31 6a4 4 0 0 1 7.2 0l4.3 8.5" fill="none" stroke="#151d1a" stroke-width="6"/>
+  <circle cx="42.7" cy="14" r="4.3" fill="#1554d1"/>
 </svg>
