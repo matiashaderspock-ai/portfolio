@@ -152,6 +152,10 @@ for css in ROOT.rglob('*.css'):
         target, _ = resolve(css, url)
         if target and not target.is_file():
             errors.append(f'{css.name}: missing asset: {url}')
+        elif target and target.suffix == '.svg':
+            version = hashlib.sha256(target.read_bytes()).hexdigest()[:12]
+            if parse_qs(urlsplit(url).query).get('v') != [version]:
+                errors.append(f'{css.name}: stale SVG version: {url} (expected v={version})')
 
 try:
     sitemap = ET.parse(ROOT / 'sitemap.xml')
