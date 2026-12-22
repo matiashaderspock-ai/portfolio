@@ -1,1 +1,105 @@
-(()=>{const e=document.querySelector("#work .projects-grid");if(!e)return;const t="es"===document.documentElement.lang,a=[...e.children],n=document.createElement("div");n.className="project-browser";const r=document.createElement("div");r.className="project-stage",r.setAttribute("role","group"),r.setAttribute("aria-label",t?"Seleccionar proyecto":"Select a project");const o=document.createElement("div");o.className="project-controls";const s=document.createElement("div");s.className="project-visual";const i=document.createElement("span");i.setAttribute("role","status");const c=document.createElement("button"),d=document.createElement("button");c.type=d.type="button",c.textContent="←",d.textContent="→",c.setAttribute("aria-label",t?"Proyecto anterior":"Previous project"),d.setAttribute("aria-label",t?"Proyecto siguiente":"Next project"),o.append(c,i,d),s.append(r,o),e.before(n),n.append(s,e);const l=document.querySelector(".project-film"),p=l.querySelector("video"),u=matchMedia("(prefers-reduced-motion: reduce)");let m,h,g=0,b=!1;const f=e=>Math.max(0,Math.min(a.length-1,e));l.querySelector("button").onclick=()=>l.close(),l.addEventListener("click",e=>{const t=l.getBoundingClientRect();e.target===l&&(e.clientX<t.left||e.clientX>t.right||e.clientY<t.top||e.clientY>t.bottom)&&l.close()}),l.addEventListener("close",()=>{p.pause(),p.removeAttribute("src"),p.load(),m?.focus({preventScroll:!0})});const y=a.map((e,t)=>{const n=document.createElement("button");n.className="project-tile",n.type="button",n.setAttribute("aria-controls",e.id);const o=document.createElement("span");if(o.className="project-art art-"+t,o.setAttribute("aria-hidden","true"),o.append(e.querySelector("svg").cloneNode(!0)),e.dataset.cardImage){const t=new Image;t.alt="",t.draggable=!1,t.src=e.dataset.cardImage;let a=t;if(e.dataset.cardCrop){const n=Number(e.dataset.cardCrop);a=document.createElement("span"),a.className="project-crop",a.style.setProperty("--crop-top",n),a.style.setProperty("--crop-height",600-n),a.append(t)}o.classList.add("image-art"),t.onerror=()=>{a.remove(),o.classList.remove("image-art")},o.append(a)}const s=document.createElement("span");s.className="tile-title",s.textContent=e.querySelector("h3").textContent;const i=document.createElement("span");return i.className="tile-category",i.textContent=e.querySelector(".project-category").textContent,n.append(o,s,i),n.addEventListener("click",r=>{b&&r.detail?b=!1:(b=!1,t!==g||!e.dataset.cardVideo||!r.target.closest(".project-art")&&r.detail?M(t):(m=n,p.src=a.find(e=>e.dataset.cardVideo).dataset.cardVideo,l.showModal(),p.play().catch(()=>{})))}),r.append(n),e.classList.remove("reveal","reveal-ready"),n});function v(e=0,t=0){y.forEach((a,n)=>{const r=n-g,o=r-e;a.style.setProperty("--x",(0===r?t:94*o)+"px"),a.style.setProperty("--y",(o<0?12:30)*o+"px"),a.style.setProperty("--r",9*o+"deg"),a.style.setProperty("--s",String(1-.055*Math.min(Math.abs(o),5))),a.style.zIndex=e&&0===r?20:10-Math.abs(r)})}function E(){if(!h)return;const e=h.id;h=null,r.classList.remove("is-dragging"),r.hasPointerCapture(e)&&r.releasePointerCapture(e)}function x(){h&&(b=!0,E(),v())}function M(e,n=!1){E(),g=f(e),a.forEach((e,t)=>{e.hidden=t!==g}),y.forEach((e,n)=>{e.classList.toggle("is-selected",n===g),e.setAttribute("aria-pressed",String(n===g)),a[n].dataset.cardVideo&&(e.setAttribute("aria-label",e.querySelector(".tile-title").textContent+(n===g?" · "+(t?"Reproducir video":"Play film"):"")),e.setAttribute("aria-haspopup","dialog")),e.tabIndex=n===g?0:-1}),v(),i.textContent=`${String(g+1).padStart(2,"0")} / 06`,c.disabled=0===g,d.disabled=g===a.length-1,n&&y[g].focus({preventScroll:!0})}c.onclick=()=>M(g-1),d.onclick=()=>M(g+1),r.addEventListener("keydown",e=>{if("Escape"===e.key)return void x();const t={ArrowRight:g+1,ArrowLeft:g-1,Home:0,End:a.length-1}[e.key];void 0!==t&&(e.preventDefault(),M(t,!0))});let L=0,S=0;function C(e){if(!h||h.id!==e.pointerId)return;const t=e.clientX-h.x,a=e.clientY-h.y;if(h.dx=t,!h.horizontal){if(Math.max(Math.abs(t),Math.abs(a))<8)return;if(b=!0,Math.abs(a)>=Math.abs(t))return void E();r.getAnimations({subtree:!0}).forEach(e=>e.finish()),h.horizontal=!0,r.classList.add("is-dragging"),r.setPointerCapture(e.pointerId)}e.cancelable&&e.preventDefault();const n=f(g-Math.sign(t))===g;v(n?0:Math.max(-1,Math.min(1,-t/180)),n?.2*t:t)}function w(){const e=a.findIndex(e=>"#"+e.id===location.hash);e>=0&&M(e)}r.addEventListener("wheel",e=>{if(e.ctrlKey)return;const t=Math.abs(e.deltaX)>Math.abs(e.deltaY);if(!t&&!r.contains(document.activeElement))return;const n=(t?e.deltaX:e.deltaY)*(1===e.deltaMode?16:1);0===g&&n<0||g===a.length-1&&n>0||(e.preventDefault(),Math.sign(L)!==Math.sign(n)&&(L=0),L+=n,Math.abs(L)>45&&performance.now()-S>180&&(M(g+Math.sign(L)),L=0,S=performance.now()))},{passive:!1}),r.addEventListener("dragstart",e=>e.preventDefault()),r.addEventListener("pointerdown",e=>{!1!==e.isPrimary&&0===e.button?(x(),b=!1,h={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,horizontal:!1}):x()}),r.addEventListener("pointermove",C),r.addEventListener("pointerup",e=>{if(C(e),!h||h.id!==e.pointerId)return;const t=h.dx,a=y[g],n=getComputedStyle(a).transform,o=f(g-(h.horizontal&&Math.abs(t)>45?Math.sign(t):0)),s=o!==g;M(o,r.contains(document.activeElement)),s&&!u.matches&&a.animate([{transform:n,opacity:1,zIndex:20},{transform:`translate(${Math.sign(t)*Math.max(320,r.clientWidth)}px, -24px) rotate(${22*Math.sign(t)}deg) scale(.9)`,opacity:0,zIndex:20}],{duration:300,easing:"ease-out"})}),r.addEventListener("pointercancel",x),r.addEventListener("lostpointercapture",e=>{e.target!==r||r.hasPointerCapture(e.pointerId)||x()}),window.addEventListener("blur",x),u.addEventListener("change",()=>{x(),r.getAnimations({subtree:!0}).forEach(e=>e.finish())}),n.classList.add("is-ready"),M(0),w(),window.addEventListener("hashchange",w)})();
+(() => {
+  // URL state survives Back, refresh and language changes without storage.
+  const params = new URLSearchParams(location.search);
+  const groups = ['all', 'ops', 'apps', 'markets'];
+  let topic = groups.find(g => g === params.get('topic')) || 'all';
+  let list = params.get('view') === 'list';
+  const grid = document.querySelector('.collection');
+  const cards = [...document.querySelectorAll('.card')];
+  const controls = document.querySelector('.toolbar');
+
+  function render(update) {
+    const state = new URLSearchParams();
+    if (topic !== 'all') state.set('topic', topic);
+    if (list) state.set('view', 'list');
+    for (const link of document.querySelectorAll('.language-switch, .card a, .crumb a, .back a.all-projects')) {
+      link.search = state.toString();
+    }
+    if (!grid) return;
+    if (update) {
+      const url = new URL(location.href);
+      for (const key of ['topic', 'view']) {
+        if (state.has(key)) url.searchParams.set(key, state.get(key));
+        else url.searchParams.delete(key);
+      }
+      history.replaceState(null, '', url);
+    }
+    let count = 0;
+    grid.classList.toggle('list', list);
+    for (const card of cards) {
+      card.hidden = topic !== 'all' && card.dataset.group !== topic;
+      if (!card.hidden) count++;
+    }
+    for (const button of controls.querySelectorAll('button')) {
+      const {filter, mode} = button.dataset;
+      button.setAttribute('aria-pressed', filter ? filter === topic : (mode === 'list') === list);
+    }
+    document.getElementById('status').textContent = count + (document.documentElement.lang === 'es' ? ' proyectos' : ' projects');
+  }
+  render(false);
+  if (grid) {
+    controls.hidden = false;
+    controls.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button.dataset.filter) topic = button.dataset.filter;
+      if (button.dataset.mode) list = button.dataset.mode === 'list';
+      render(true);
+    });
+    grid.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const links = [...grid.querySelectorAll('.card:not([hidden]) a')];
+      const index = links.indexOf(event.target);
+      const next = {Home: 0, End: links.length - 1, ArrowRight: index + 1, ArrowLeft: index - 1}[event.key];
+      if (index >= 0 && links[next]) {
+        event.preventDefault();
+        links[next].focus();
+      }
+    });
+  }
+
+  // A horizontal swipe on the illustration follows the adjacent case.
+  // Plain links remain available for keyboard and single-tap navigation.
+  const art = document.querySelector('.splash .art');
+  if (art) {
+    let start;
+    art.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0) return;
+      start = e;
+      art.setPointerCapture(e.pointerId);
+    });
+    art.addEventListener('lostpointercapture', () => { start = null; });
+    art.addEventListener('pointerup', e => {
+      if (start?.pointerId !== e.pointerId) return;
+      const dx = e.clientX - start.clientX;
+      const dy = e.clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > Math.max(48, 1.5 * Math.abs(dy))) {
+        document.querySelector(dx < 0 ? '.case a[rel=next]' : '.case a[rel=prev]').click();
+      }
+    });
+  }
+
+  const dialog = document.querySelector('.project-film');
+  if (!dialog?.showModal) return;
+  const video = dialog.querySelector('video');
+  const button = document.querySelector('.movie-btn');
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    video.src = button.dataset.video;
+    dialog.showModal();
+    video.play().catch(() => {});
+  });
+  dialog.querySelector('button').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const b = dialog.getBoundingClientRect();
+    if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    button.focus({preventScroll: true});
+  });
+})();

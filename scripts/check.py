@@ -59,7 +59,7 @@ class Page(HTMLParser):
                 self.canonical.append(attrs.get('href'))
             if attrs.get('rel') == 'alternate':
                 self.alternates[attrs.get('hreflang')] = attrs.get('href')
-        for attr in ('href', 'src'):
+        for attr in ('href', 'src', 'poster', 'data-video'):
             if attrs.get(attr):
                 self.refs.append(attrs[attr])
         if tag == 'meta' and attrs.get('property') == 'og:image':
@@ -117,8 +117,13 @@ for path, page in pages.items():
     for key in ('viewport', 'description', 'og:title', 'og:description', 'og:locale', 'og:image', 'og:image:alt', 'twitter:card'):
         if not page.meta.get(key):
             page.fail(f'missing metadata: {key}')
-    if len(page.canonical) != 1 or page.meta.get('og:url') != page.canonical[0]:
-        page.fail('canonical URL and og:url must agree')
+    route = '/' + path.relative_to(ROOT).as_posix().removesuffix('index.html')
+    if page.canonical != [ORIGIN + route] or page.meta.get('og:url') != ORIGIN + route:
+        page.fail('canonical and og:url must both identify this page')
+    if page.alternates.get(expected_lang) != ORIGIN + route:
+        page.fail('hreflang must include the current page')
+    if page.alternates.get('x-default') != page.alternates.get('en'):
+        page.fail('x-default should point to the corresponding English route')
     if set(page.alternates) != {'en', 'es', 'x-default'}:
         page.fail('expected English, Spanish and x-default hreflang links')
     for lang, url in page.alternates.items():
@@ -135,10 +140,10 @@ for path, page in pages.items():
             page.fail(f'missing local target: {url}')
         elif fragment and target in pages and fragment not in pages[target].ids:
             page.fail(f'missing fragment in {url}')
-        if target.is_file() and target in {ROOT / 'assets/projects.js', ROOT / 'assets/projects.css'}:
+        if target.is_file() and target.suffix in {'.js', '.css', '.ico', '.svg', '.png'} and target.parent != ROOT / 'media':
             version = hashlib.sha256(target.read_bytes()).hexdigest()[:12]
             if parse_qs(urlsplit(url).query).get('v') != [version]:
-                page.fail(f'stale project asset version: {url} (expected v={version})')
+                page.fail(f'stale asset version: {url} (expected v={version})')
     if path.name == '404.html' and page.meta.get('robots') != 'noindex, follow':
         page.fail('404 page must be noindex')
 
