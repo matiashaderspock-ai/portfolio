@@ -809,7 +809,7 @@ footer .text:hover {
   --on-accent: #101d18;
 }
 :root[data-theme="dark"] .brand img {
-  content: url("/assets/mh-dark.svg?v=94a37baff7c8");
+  content: url("/assets/mh-dark.svg?v=aa657f18cafb");
 }
 :root[data-theme="dark"] footer {
   background: #09130e;
