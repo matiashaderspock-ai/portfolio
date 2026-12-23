@@ -12,7 +12,7 @@
   letter-spacing: -0.067em;
 }
 .cover h1 span {
-  color: #f3c21c;
+  color: var(--accent);
 }
 .cover p {
   max-width: 39ch;
@@ -47,9 +47,9 @@
   line-height: 1.25;
 }
 .filters button[aria-pressed="true"] {
-  background: var(--forest);
-  color: white;
-  border-color: var(--forest);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 .switcher {
   padding: 4px;
@@ -65,7 +65,7 @@
 }
 .switcher button[aria-pressed="true"] {
   background: var(--bg);
-  color: var(--ink);
+  color: var(--accent);
   box-shadow: 0 1px 4px #0002;
 }
 .switcher button svg {
@@ -162,12 +162,13 @@
   font-size: 0.955rem;
   font-weight: 700;
   width: fit-content;
-  border-bottom: 2px solid #eac01f;
+  border-bottom: 2px solid var(--accent);
   margin-top: auto;
   padding-bottom: 2px;
 }
 .card:hover .read {
-  border-color: var(--forest);
+  color: var(--accent-hover);
+  border-color: currentColor;
 }
 .collection.list {
   grid-template-columns: 1fr;
@@ -279,6 +280,7 @@ figcaption {
 }
 .project-install summary:after {
   content: "+";
+  color: var(--accent);
   margin-left: auto;
   font-size: 1.45rem;
   font-weight: 400;
@@ -302,6 +304,7 @@ figcaption {
   line-height: 1.65;
 }
 .project-install .underline {
+  color: var(--accent);
   display: inline-block;
   padding: 0.3rem 0 1.15rem;
   font-weight: 700;
@@ -524,9 +527,6 @@ dialog video {
     top: 2.52rem;
   }
 }
-.cover h1 span {
-  color: #edb812;
-}
 .art:before {
   background-image: url("/media/gallery.webp");
 }
@@ -574,11 +574,6 @@ dialog video {
 }
 .filters button:not([aria-pressed="true"]):hover {
   background: var(--paper);
-}
-:root[data-theme="dark"] .filters button[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #12261e;
 }
 :root[data-theme="dark"] .filters button:not([aria-pressed="true"]) {
   border-color: #61796e;

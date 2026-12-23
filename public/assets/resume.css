@@ -122,7 +122,7 @@
     --ink: #171c1c;
     --body: #263030;
     --line: #bdc6c5;
-    --focus: #1a443e;
+    --focus: var(--sapphire);
     --muted: #374644;
   }
   .mast,
