@@ -23,7 +23,7 @@ The browser suite starts a loopback server with the site's security headers, blo
 
 | English | Spanish | Contents |
 | --- | --- | --- |
-| `/` | `/es/` | Operations, experience, background, X and contact |
+| `/` | `/es/` | Operations, experience, background, projects and contact |
 | `/projects/` | `/es/projects/` | Six projects with grid, list and subject controls |
 | `/projects/<slug>/` | `/es/projects/<slug>/` | Problem, implementation, use and public destinations |
 | `/resume/` | `/es/resume/` | Full résumé and print layout |
@@ -37,10 +37,10 @@ The browser suite starts a loopback server with the site's security headers, blo
 - The homepage and share cards use [Efrem Efre’s aerial photograph of the Jönköping interchange in Sweden](https://www.pexels.com/photo/aerial-view-of-jonkoping-highway-interchange-33573583/) under the [Pexels license](https://www.pexels.com/license/). The site serves its own optimized copy. The location label describes where Matias is based. The project thumbnails are illustrations.
 - The résumé's print button invokes the browser print dialog. Use A4, an unscaled page and no browser headers or footers for the tested layout.
 - The header remembers language and theme locally using `mh-language` and `mh-theme` when storage is available. Light is the default. External visits to the English root respect a saved Spanish preference. Explicit paths keep their own language.
-- The home pages lazily load the official X widget for `@mhadagent` with `data-dnt="true"`. A profile link remains visible when the widget is unavailable. The inherited Cloudflare policy in `public/_headers` permits the widget and limits fonts and styles to this site. There are no new tracking integrations, forms or credentials.
+- The homepages link to [@mhadagent](https://x.com/mhadagent) in the contact footer. No X widget or third-party frame loads on the site. Twitter Card metadata provides previews for shared links.
 
 ## Making a change
 
-Edit the readable application and project scripts directly in `public/assets/`. The timeline retains its source in `scripts/x-timeline.source.js`. After changing referenced CSS, scripts, the interchange photo, share cards or icons, run `python3 scripts/version_assets.py` to refresh cache keys before the checks above. Update shared navigation consistently, and include each new indexable page and its translated partner in `public/sitemap.xml`.
+Edit the readable application and project scripts directly in `public/assets/`. After changing referenced CSS, scripts, the interchange photo, share cards or icons, run `python3 scripts/version_assets.py` to refresh cache keys before the checks above. Update shared navigation consistently, and include each new indexable page and its translated partner in `public/sitemap.xml`.
 
 The GitHub Actions workflow runs on pull requests and pushes to main with read-only permissions. Cloudflare Pages handles its own preview and production deployments. Verify the actual public URLs and a missing path in each language after a release.

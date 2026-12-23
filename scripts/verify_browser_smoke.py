@@ -45,7 +45,7 @@ def check_page(browser, base, language, width):
         context = browser.new_context(
             viewport={"width": width, "height": 900}, has_touch=mobile,
             is_mobile=mobile, java_script_enabled=scripts, reduced_motion="no-preference")
-        # The official timeline and all other third-party requests are out of scope in CI.
+        # Keep browser requests on the loopback server.
         context.route("**/*", lambda route: route.continue_()
                       if route.request.url.startswith(base + "/") else route.abort())
         page = context.new_page()
@@ -55,6 +55,11 @@ def check_page(browser, base, language, width):
         page.on("response", lambda r: errors.append(f"{r.status} {r.url}")
                 if r.url.startswith(base + "/") and r.status >= 400 else None)
         try:
+            page.goto(home + "#contact")
+            profile = 'a[href="https://x.com/mhadagent"]'
+            expect(page.locator(profile)).to_have_count(1)
+            expect(page.locator("footer " + profile)).to_be_in_viewport()
+            expect(page.locator("#latest-x, .twitter-timeline")).to_have_count(0)
             if scripts:
                 gallery.check(page, home, other, mobile)
                 refinements.check(page, home, width)
