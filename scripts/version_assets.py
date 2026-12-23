@@ -5,7 +5,10 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1] / 'public'
-ASSET = re.compile(r'(?P<path>/(?:assets/[\w.-]+|favicon(?:-dark)?\.svg|favicon\.ico|apple-touch-icon\.png))\?v=[0-9a-f]{12}')
+ASSET = re.compile(
+    r'(?P<path>/(?:assets/[\w.-]+|media/interchange\.webp|favicon(?:-dark)?\.svg|'
+    r'favicon\.ico|apple-touch-icon\.png))\?v=[0-9a-f]{12}'
+)
 
 
 def version(match):
@@ -15,7 +18,7 @@ def version(match):
 
 
 if __name__ == '__main__':
-    # The dark mark is referenced by CSS. Refresh its URL before hashing stylesheets.
+    # Refresh the hero and dark logo URLs in CSS before hashing stylesheets.
     for page in [*sorted(ROOT.rglob('*.css')), *sorted(ROOT.rglob('*.html'))]:
         before = page.read_text(encoding='utf-8')
         after = ASSET.sub(version, before)

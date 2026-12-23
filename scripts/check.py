@@ -9,6 +9,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1] / 'public'
+HERO = ROOT / 'media/interchange.webp'
 ORIGIN = 'https://matiashaderspock.com'
 VOID = set('area base br col embed hr img input link meta param source track wbr'.split())
 errors = []
@@ -102,6 +103,12 @@ def resolve(page, url):
     return target, unquote(parsed.fragment)
 
 
+def needs_version(target):
+    if target.parent == ROOT / 'media':
+        return target == HERO
+    return target.suffix in {'.js', '.css', '.ico', '.svg', '.png'}
+
+
 for path in sorted(ROOT.rglob('*')):
     if path.is_file() and (path.suffix in {'.html', '.css', '.js', '.svg', '.xml', '.txt'} or path.name == '_headers'):
         if 'TODO' in path.read_text(encoding='utf-8'):
@@ -140,7 +147,7 @@ for path, page in pages.items():
             page.fail(f'missing local target: {url}')
         elif fragment and target in pages and fragment not in pages[target].ids:
             page.fail(f'missing fragment in {url}')
-        if target.is_file() and target.suffix in {'.js', '.css', '.ico', '.svg', '.png'} and target.parent != ROOT / 'media':
+        if target.is_file() and needs_version(target):
             version = hashlib.sha256(target.read_bytes()).hexdigest()[:12]
             if parse_qs(urlsplit(url).query).get('v') != [version]:
                 page.fail(f'stale asset version: {url} (expected v={version})')
@@ -152,10 +159,10 @@ for css in ROOT.rglob('*.css'):
         target, _ = resolve(css, url)
         if target and not target.is_file():
             errors.append(f'{css.name}: missing asset: {url}')
-        elif target and target.suffix == '.svg':
+        elif target and needs_version(target):
             version = hashlib.sha256(target.read_bytes()).hexdigest()[:12]
             if parse_qs(urlsplit(url).query).get('v') != [version]:
-                errors.append(f'{css.name}: stale SVG version: {url} (expected v={version})')
+                errors.append(f'{css.name}: stale asset version: {url} (expected v={version})')
 
 try:
     sitemap = ET.parse(ROOT / 'sitemap.xml')
