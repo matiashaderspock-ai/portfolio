@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 40">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-0.84 0 48 40">
   <title>MH</title>
-  <path d="M2 34 16 6a4 4 0 0 1 7.2 0l7 14M17 34 31 6a4 4 0 0 1 7.2 0l4.3 8.5" fill="none" stroke="#ffffff" stroke-width="6"/>
+  <path d="M2 34 16 6a4 4 0 0 1 7.2 0l3.9 7.8M17 34 31 6a4 4 0 0 1 7.2 0l4.3 8.5" fill="none" stroke="#ffffff" stroke-width="6"/>
   <circle cx="42.7" cy="14" r="4.3" fill="#76b9ff"/>
 </svg>
