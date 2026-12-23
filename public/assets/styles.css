@@ -315,11 +315,14 @@ svg {
   gap: 1rem;
 }
 .hero {
+  /* Keep the exit and merge together in the 4:3 aerial photograph. */
+  --road-width: min(100%, clamp(780px, 70vw, 1150px));
   isolation: isolate;
   position: relative;
-  background-color: #0b1e15;
-  background-size: cover;
+  background-color: #071b12;
+  background-size: var(--road-width) auto;
   background-position: right top;
+  background-repeat: no-repeat;
   color: white;
 }
 .hero:before {
@@ -635,13 +638,6 @@ footer .text:hover {
     min-height: 40px;
     padding: 0.62rem 0.9rem;
   }
-  /* Fit the full loop above the copy and fade the photo into the hero. */
-  .hero {
-    background-color: #071b12;
-    background-size: 180% auto;
-    background-repeat: no-repeat;
-  }
-
   .hero .wrap {
     min-height: clamp(535px, 133vw, 650px);
     padding: clamp(11.7rem, 46vw, 17rem) 0 2.65rem;
@@ -846,17 +842,17 @@ footer .text:hover {
   padding-inline: 3px;
 }
 .hero {
-  background-image: url("/media/interchange.webp?v=259f4c66f5f3");
+  background-image: url("/media/interchange.webp?v=6cba024e67cf");
 }
 .hero:before {
   background: linear-gradient(
     90deg,
-    #05150fea 0%,
-    #07180fcd 24%,
-    #0a170fc0 50%,
-    #07170d28 72%,
-    transparent 83%
-  );
+    #071b12,
+    #071b12df 18%,
+    #071b12bf 30%,
+    #071b121e 51%,
+    transparent 74%
+  ) right top / var(--road-width) 100% no-repeat;
 }
 .hero :focus-visible,
 footer :focus-visible {
@@ -963,9 +959,9 @@ footer :focus-visible {
     gap: 0.45rem;
   }
 }
-@media (min-width: 701px) and (max-width: 950px) {
+@media (min-width: 701px) and (max-width: 1115px) {
   .hero:before {
-    background: linear-gradient(90deg, #071a11ec, #091d11c4 55%, #081b1018 96%);
+    background: linear-gradient(90deg, #071b12 31%, #071b12c9 55%, #071b1210 85%);
   }
 }
 @media (max-width: 700px) {
